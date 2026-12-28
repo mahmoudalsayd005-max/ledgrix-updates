@@ -64,9 +64,19 @@
       <div class="upd-prog" id="updProg" hidden><span id="updProgFill"></span><i id="updPct"></i></div>
       <div class="upd-err" id="updErr" hidden></div>
       <button class="btn primary upd-go" id="updGo" type="button">نزّل وثبّت</button>
+      <button class="btn upd-later" id="updLater" type="button">اشتغل دلوقتي</button>
       <button class="btn upd-tg" id="updTg" type="button" hidden>افتح تلجرام</button>
       <div class="upd-tg-note" id="updTgNote" hidden>لو التنزيل مش راضي يشتغل، التحديث موجود على القناة تنزّله وتثبّته بنفسك.</div>
     </div>
+  </div>
+  <!-- the update arrives while he works: a bar at the bottom, never a cover over the program -->
+  <div class="upd-bar" id="updBar" hidden>
+    <span class="upd-bar-dot" aria-hidden="true"></span>
+    <span class="upd-bar-text" id="updBarText">التحديث جاهز</span>
+    <span class="upd-bar-prog" id="updBarProg" hidden></span>
+    <span class="upd-bar-err" id="updBarErr" hidden></span>
+    <button class="btn primary" id="updRestart" type="button">أعد التشغيل</button>
+    <button class="btn upd-bar-later" id="updBarLater" type="button">بعدين</button>
   </div>
 <div class="toolbar" id="toolbar">
   <button class="btn primary" id="btnOpen">
