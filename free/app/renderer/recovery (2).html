@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Ledgrix — الشاشة وقفت</title>
+<style>
+  :root{--bg:#06080f;--bg2:#0a0f1c;--text:#e9eefb;--muted:#8e9cba;--faint:#62708c;
+        --accent:#f7b955;--accent2:#ff8a3d;--accentink:#201404;--border:rgba(255,255,255,.1)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:radial-gradient(900px 380px at 80% -10%, rgba(247,185,85,.10), transparent 60%),
+       linear-gradient(180deg,var(--bg),var(--bg2));
+       color:var(--text);font-family:"Segoe UI",Tahoma,sans-serif;
+       display:grid;place-items:center;padding:24px}
+  .card{max-width:620px;width:100%;border:1px solid var(--border);border-radius:18px;
+        padding:34px 34px 28px;background:rgba(255,255,255,.035);text-align:center}
+  .mark{font-size:12px;letter-spacing:3px;color:var(--faint);margin-bottom:18px}
+  h1{font-size:24px;font-weight:700;margin-bottom:12px}
+  p{font-size:14.5px;line-height:1.9;color:var(--muted)}
+  .why{margin-top:14px;font-size:12px;color:var(--faint);direction:ltr;word-break:break-all}
+  .row{display:flex;gap:10px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+  button{font-family:inherit;font-size:14px;font-weight:700;padding:11px 26px;border-radius:11px;
+         border:1px solid var(--border);background:rgba(255,255,255,.07);color:var(--text);cursor:pointer}
+  button.primary{background:linear-gradient(145deg,var(--accent),var(--accent2));color:var(--accentink);border:0}
+  .foot{margin-top:20px;font-size:12px;color:var(--faint);line-height:1.9}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="mark">LEDGRIX</div>
+    <h1>الشاشة وقفت</h1>
+    <p>الصفحة اللي جوه البرنامج وقفت عن الشغل (غالبًا بعد خمول الجهاز أو سكون الشاشة).
+       بياناتك محفوظة — محتاج بس تحدّث الشاشة.</p>
+    <div class="row">
+      <button class="primary" id="go">تحديث</button>
+      <button id="hard">تحديث كامل</button>
+    </div>
+    <p class="foot">لو الزرار مش بيشتغل: اقفل البرنامج من المربع فوق وافتحه تاني.<br>
+       السبب المسجل: <span class="why" id="why">—</span></p>
+  </div>
+<script src="js/recovery.js"></script>
+</body>
+</html>
