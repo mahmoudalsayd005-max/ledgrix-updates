@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: blob:; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: blob: file:; font-src 'self' file: data:; connect-src 'self' data: blob: file:" />
+<title>Ledgrix</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-dark">
+<script src="js/error-bar.js"></script>
+
+
+<div class="titlebar" id="titlebar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--accent-2)"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="30" fill="#0b1220"/><rect x="5.5" y="5.5" width="117" height="117" rx="28.5" fill="none" stroke="url(#lgA)" stroke-width="2.5" opacity="0.9"/><g fill="url(#lgA)"><rect x="26" y="74" width="11" height="26" rx="4"/><rect x="45" y="60" width="11" height="40" rx="4"/><rect x="64" y="44" width="11" height="56" rx="4"/><rect x="83" y="30" width="11" height="70" rx="4"/></g><path d="M26 62 L50 48 L69 52 L94 26" fill="none" stroke="var(--info)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/><circle cx="94" cy="26" r="6" fill="var(--info)"/></svg>
+    <span class="brand-name">Led<b>grix</b></span>
+    <span class="ver-chip" id="verChip" hidden></span>
+    <span class="file-chip" id="fileChip" hidden>
+      <span class="file-dot"></span>
+      <span id="fileChipName"></span>
+      <button class="chip-x" id="fileChipX" title="Close file">&#215;</button>
+    </span>
+    <span class="file-actions" id="fileActions" hidden>
+      <button class="btn file-btn" id="btnCloseAnalysis" title="Close the analysis" aria-label="Close the analysis"><span class="ic" data-ic="save"></span><span data-i18n="closeAnalysis">Close the analysis</span></button>
+      <button class="btn file-btn accent" id="btnNewAnalysis" title="New analysis"><span class="ic" data-ic="open"></span><span data-i18n="newAnalysis">New analysis</span></button>
+    </span>
+  </div>
+  <div class="tb-spacer"></div>
+  <div class="tb-actions">
+    <button class="plan-chip" id="planChip" hidden></button>
+    <button class="tb-btn" id="btnSearch" title="Search (Ctrl+K)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+    <button class="tb-btn" id="btnGuide" title="Guide"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 6.5C10.5 5 8.5 4.5 5 4.5v13c3.5 0 5.5.5 7 2 1.5-1.5 3.5-2 7-2v-13c-3.5 0-5.5.5-7 2z"/><path d="M12 6.5v13"/></svg></button>
+    <button class="tb-btn" id="btnMap" title="Map"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
+    <button class="tb-btn" id="btnTheme" title="Theme"><span class="ic" data-ic="moon"></span></button>
+    <a class="tb-btn tb-wa" id="btnWhatsApp" href="https://wa.me/201099268168" data-tip="" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 3.6a8.4 8.4 0 00-7.2 12.7L3.6 20.4l4.2-1.1A8.4 8.4 0 1012 3.6zm0 1.6a6.8 6.8 0 015.7 10.4l-.2.3.5 2-2.1-.5-.3.2A6.8 6.8 0 1112 5.2zm-2.5 2.9c-.3 0-.5.1-.7.4-.3.3-.8.8-.8 1.9s.8 2.2 1 2.3c.1.2 1.6 2.5 3.9 3.5 1.9.8 2.3.7 2.7.6.4 0 1.2-.5 1.4-1 .2-.5.2-1 .1-1.1l-.5-.3-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.1-.3.2-.5.1a7 7 0 01-2-1.3 7.6 7.6 0 01-1.4-1.7c-.1-.2 0-.3.1-.5l.5-.6.2-.5v-.4l-.8-1.8c-.2-.4-.4-.4-.6-.4z"/></svg>
+    </a>
+    <button class="tb-btn tb-survey" id="btnSurvey" hidden data-tip="" aria-label="Survey" title="Survey">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M7 2.6h6.6L18.4 7v13.4a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3.6a1 1 0 0 1 1-1zm6 1.7V8h3.7L13 4.3zM8.4 10.6h7.2v1.5H8.4v-1.5zm0 3.1h7.2v1.5H8.4v-1.5zm0 3.1h4.6v1.5H8.4v-1.5z"/></svg>
+    </button>
+    <a class="tb-btn tb-tg" id="btnTelegram" href="#" hidden data-tip="" aria-label="Telegram">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.8 19c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.2 13.4l-4.4-1.4c-1-.3-1-1 .2-1.4l17-6.6c.8-.3 1.5.2 1.3 1.3z"/></svg>
+    </a>
+    <button class="tb-btn" id="btnLang" title="Language" aria-label="Language">AR</button>
+    <button class="tb-btn" id="btnReload" title="تحديث الشاشة (F5)" aria-label="Reload"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4.5V9h-4.5"/></svg></button>
+    <button class="tb-btn" id="btnSettings" title="Settings"><span class="ic" data-ic="gear"></span></button>
+  </div>
+  <div class="winctl">
+    <button class="wc" id="wcMin" title="Minimize"><span class="ic" data-ic="min"></span></button>
+    <button class="wc" id="wcMax" title="Maximize"><span class="ic" data-ic="max"></span></button>
+    <button class="wc wc-close" id="wcClose" title="Close"><span class="ic" data-ic="close"></span></button>
+  </div>
+</div>
+
+  <!-- the update gate: while a confirmed newer build exists the program does not work. One button,
+       no "later": he updates, or he is told why he cannot. -->
+  <div class="upd-gate" id="updGate" hidden>
+    <div class="upd-card" role="alertdialog" aria-labelledby="updTitle">
+      <div class="upd-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11"/><path d="M7 10l5 5 5-5"/><path d="M4.5 20h15"/></svg></div>
+      <h2 id="updTitle">لازم تحدّث للنسخة 1.2.45</h2>
+      <p id="updWhy">النسخة الجديدة جاهزة. البرنامج مش هيشتغل غير بعد ما تتثبت.</p>
+      <div class="upd-size" id="updSize"></div>
+      <div class="upd-prog" id="updProg" hidden><span id="updProgFill"></span><i id="updPct"></i></div>
+      <div class="upd-err" id="updErr" hidden></div>
+      <button class="btn primary upd-go" id="updGo" type="button">نزّل وثبّت</button>
+      <button class="btn upd-tg" id="updTg" type="button" hidden>افتح تلجرام</button>
+      <div class="upd-tg-note" id="updTgNote" hidden>لو التنزيل مش راضي يشتغل، التحديث موجود على القناة تنزّله وتثبّته بنفسك.</div>
+    </div>
+  </div>
+<div class="toolbar" id="toolbar">
+  <button class="btn primary" id="btnOpen">
+    <span class="ic" data-ic="folder"></span><span data-i18n="open">Open Excel</span>
+  </button>
+
+  <div class="tb-group" id="sheetGroup" hidden>
+    <label data-i18n="sheet">Sheet</label>
+    <div class="sel-wrap"><select id="sheetSelect" class="sel"></select></div>
+  </div>
+
+  <div class="tb-group" id="periodGroup" hidden>
+    <label data-i18n="period">Period</label>
+    <div class="sel-wrap"><select id="periodSelect" class="sel"></select></div>
+  </div>
+
+  <button class="btn" id="btnFilters">
+    <span class="ic" data-ic="filter"></span><span data-i18n="filters">Filters</span>
+    <span class="badge" id="filterCount" hidden>0</span>
+  </button>
+  <button class="btn" id="btnSrcp" title="Source profile"><span class="ic" data-ic="map"></span><span data-i18n="srcProfile">Source profile</span></button>
+
+  <div class="tb-spacer"></div>
+
+  <button class="btn" id="btnRebuild" title="Build the dashboard again from the file">
+    <span class="ic" data-ic="sparkle"></span><span data-i18n="rebuild">Auto build</span>
+  </button>
+  <button class="btn" id="btnAdd">
+    <span class="ic" data-ic="plus"></span><span data-i18n="addChart">Add chart</span>
+  </button>
+  <div class="menu-wrap">
+    <button class="btn export" id="btnExport">
+      <span class="ic" data-ic="download"></span><span data-i18n="export">Export</span>
+      <span class="ic caret" data-ic="caret"></span>
+    </button>
+    <div class="menu" id="exportMenu" hidden>
+      <button data-act="repPage" hidden><span class="ic" data-ic="pdf"></span><span id="expPageLabel">Current page report</span></button>
+      <button data-act="pagepdf"><span class="ic" data-ic="pdf"></span><span data-i18n="expPagePdf">This page as a PDF</span></button>
+      <button data-act="pdf"><span class="ic" data-ic="pdf"></span><span data-i18n="expPdf">Report as PDF</span></button>
+      <button data-act="png"><span class="ic" data-ic="image"></span><span data-i18n="expPng">Dashboard image (PNG)</span></button>
+      <button data-act="xlsx"><span class="ic" data-ic="table"></span><span data-i18n="expXlsx">Filtered data as Excel</span></button>
+      <button data-act="xlsa"><span class="ic" data-ic="table"></span><span data-i18n="expAnalysis">Analysis workbook (Excel)</span></button>
+      <div class="menu-sep"></div>
+      <button data-act="repSales"><span class="ic" data-ic="pdf"></span><span data-i18n="repSales">Sales report</span></button>
+      <button data-act="repPurch"><span class="ic" data-ic="pdf"></span><span data-i18n="repPurch">Purchases report</span></button>
+      <button data-act="repProducts"><span class="ic" data-ic="pdf"></span><span data-i18n="repProducts">Products report</span></button>
+      <button data-act="repAnalysis"><span class="ic" data-ic="pdf"></span><span data-i18n="repAnalysis">Analysis report</span></button>
+      <button data-act="repInv"><span class="ic" data-ic="pdf"></span><span data-i18n="repInv">Stock report</span></button>
+      <div class="menu-sep"></div>
+      <button data-act="saveDash"><span class="ic" data-ic="save"></span><span data-i18n="saveDash">Save dashboard</span></button>
+      <button data-act="openDash"><span class="ic" data-ic="open"></span><span data-i18n="openDash">Open dashboard</span></button>
+    </div>
+  </div>
+</div>
+
+<nav class="viewnav" id="viewNav" hidden>
+  <button data-view="dash" class="on" data-i18n="navDash">Dashboard</button>
+  <button data-view="fa" data-i18n="navFa">Analysis</button>
+  <button data-view="bf" data-i18n="navBf">Budget &amp; Forecast</button>
+  <span class="vn-sep"></span>
+  <button data-view="sales" data-i18n="navSales">Sales</button>
+  <button data-view="purchases" data-i18n="navPurch">Purchases</button>
+  <button data-view="parties" data-i18n="navParties">Customers &amp; suppliers</button>
+  <button data-view="products" data-i18n="navProducts">Products</button>
+  <button data-view="strategy" data-i18n="navStrategy">Sales strategy</button>
+  <button data-view="mkt" data-i18n="navMkt">Marketplaces</button>
+  <button data-view="gw" data-i18n="navGw">Payment gateways</button>
+  <span class="vn-sep"></span>
+  <button data-view="ifrs" id="navStd">IFRS</button>
+  <button data-view="acct" data-i18n="navAcct">Accounting</button>
+  <button data-view="tools" data-i18n="navTools">Tools</button>
+</nav>
+
+<div class="chipbar" id="chipbar" hidden></div>
+
+<main id="main">
+  <div id="empty" class="empty">
+    <div class="import">
+      <section class="drop" id="drop">
+        <div class="drop-art"><svg class="logo" viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--accent-2)"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="30" fill="#0b1220"/><rect x="5.5" y="5.5" width="117" height="117" rx="28.5" fill="none" stroke="url(#lgB)" stroke-width="2.5" opacity="0.9"/><g fill="url(#lgB)"><rect x="26" y="74" width="11" height="26" rx="4"/><rect x="45" y="60" width="11" height="40" rx="4"/><rect x="64" y="44" width="11" height="56" rx="4"/><rect x="83" y="30" width="11" height="70" rx="4"/></g><path d="M26 62 L50 48 L69 52 L94 26" fill="none" stroke="var(--info)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/><circle cx="94" cy="26" r="6" fill="var(--info)"/></svg></div>
+        <h1 data-i18n="emptyTitle">Drop your Excel file here</h1>
+        <p data-i18n="emptySub">The program reads the sheet by itself and turns it into a dashboard with charts, numbers and filters.</p>
+        <div class="drop-actions">
+          <button class="btn primary big" id="btnOpen2" data-i18n="chooseFile">Choose Excel file</button>
+          <span class="drop-hint" data-i18n="emptyHint">xlsx &nbsp;·&nbsp; xls &nbsp;·&nbsp; csv</span>
+        </div>
+      </section>
+
+      <section class="tpl" id="tplSec" hidden>
+        <header class="tpl-head">
+          <div class="tpl-head-txt">
+            <h2 id="tplTitle"></h2>
+            <p id="tplSub"></p>
+          </div>
+        </header>
+        <div class="tpl-grid" id="sampleList"></div>
+      </section>
+
+      <div class="import-foot">
+        <button class="btn ghost" id="btnSample" data-i18n="sampleGet">Download the sample file</button>
+        <button class="btn ghost" id="btnAcct" data-i18n="acctOpen">Accounting calculators</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="dashboard" hidden>
+    <section class="sd" id="stmtDash" hidden></section>
+    <section class="kpis" id="kpis"></section>
+    <section class="insights" id="insights" hidden></section>
+    <section id="booksSec" hidden></section>
+    <section id="alertsSec" hidden></section>
+    <section id="healthSec" hidden></section>
+    <section class="grid" id="grid"></section>
+  </div>
+</main>
+
+<div class="view" id="faView" hidden><div class="view-inner" id="faInner"></div></div>
+<div class="view" id="bizView" hidden><div class="view-inner" id="bizInner"></div></div>
+<div class="view" id="strategyView" hidden><div class="view-inner" id="strategyInner"></div></div>
+<div class="view" id="ifrsView" hidden><div class="view-inner" id="ifrsInner"></div></div>
+<div class="view" id="acctView" hidden><div class="view-inner" id="acctInner"></div></div>
+<div class="view" id="toolsView" hidden><div class="view-inner" id="toolsInner"></div></div>
+<div class="view" id="mktView" hidden><div class="view-inner" id="mktInner"></div></div>
+<div class="view" id="gwView" hidden><div class="view-inner" id="gwInner"></div></div>
+
+<div class="progbar" id="progBar" hidden>
+  <span class="prog-stage" id="progStage"></span>
+  <span class="prog-track"><i id="progFill"></i></span>
+  <span class="prog-pct" id="progPct"></span>
+  <button class="btn ghost-btn prog-cancel" id="progCancel"></button>
+</div>
+<div class="statusbar" id="statusbar">
+  <span id="statusLeft"></span>
+  <span class="tb-spacer"></span>
+  <span id="statusRight"></span>
+</div>
+
+<aside class="side-panel" id="filtersPanel" aria-hidden="true">
+  <header>
+    <h2 data-i18n="filters">Filters</h2>
+    <button class="icon-btn" id="filtersClose"><span class="ic" data-ic="close"></span></button>
+  </header>
+  <div class="panel-body" id="filtersBody"></div>
+  <footer>
+    <button class="btn" id="filtersClear" data-i18n="clearAll">Clear all</button>
+    <button class="btn primary" id="filtersDone" data-i18n="done">Done</button>
+  </footer>
+</aside>
+
+<div class="modal-back" id="addBack" hidden>
+  <div class="modal wide">
+    <header>
+      <h2 data-i18n="addChart">Add chart</h2>
+      <button class="icon-btn" id="addClose"><span class="ic" data-ic="close"></span></button>
+    </header>
+    <div class="modal-body">
+      <div class="add-grid" id="addTypes"></div>
+      <div class="add-fields">
+        <label><span data-i18n="dimension">Group by</span><div class="sel-wrap"><select id="addDim" class="sel"></select></div></label>
+        <label><span data-i18n="measure">Value</span><div class="sel-wrap"><select id="addMeasure" class="sel"></select></div></label>
+        <label><span data-i18n="agg">Summary</span><div class="sel-wrap"><select id="addAgg" class="sel"></select></div></label>
+        <label><span data-i18n="gran">Time step</span><div class="sel-wrap"><select id="addGran" class="sel"></select></div></label>
+      </div>
+    </div>
+    <footer>
+      <button class="btn" id="addCancel" data-i18n="cancel">Cancel</button>
+      <button class="btn primary" id="addConfirm" data-i18n="addChart">Add chart</button>
+    </footer>
+  </div>
+</div>
+
+<div class="modal-back" id="fontBack" hidden>
+  <div class="modal">
+    <header><h2 id="fontTitle"></h2><button class="icon-btn" id="fontClose"><span class="ic" data-ic="close"></span></button></header>
+    <div class="modal-body">
+      <p id="fontWhat"></p>
+      <p id="fontHow" class="hint"></p>
+      <p id="fontRemove" class="hint"></p>
+    </div>
+    <footer>
+      <button class="btn ghost-btn" id="fontNo"></button>
+      <button class="btn" id="fontYes"></button>
+    </footer>
+  </div>
+</div>
+<div class="modal-back" id="settingsBack" hidden>
+  <div class="modal wide set-modal">
+    <header>
+      <h2 data-i18n="settings">Settings</h2>
+      <input class="inp set-search" id="setSearch" placeholder="Search settings" spellcheck="false" />
+      <button class="icon-btn" id="settingsClose"><span class="ic" data-ic="close"></span></button>
+    </header>
+    <div class="set-shell">
+      <nav class="set-nav" id="setNav">
+        <button data-sec="general" class="on" data-i18n="general">General</button>
+        <button data-sec="company" data-i18n="company">Company</button>
+        <button data-sec="currency" data-i18n="currency">Currency</button>
+        <button data-sec="stamp" data-i18n="sigSection">Stamp and signature</button>
+        <button data-sec="lock" data-i18n="lockNav">Protection</button>
+        <button data-sec="applock" data-i18n="appLockNav">Program password</button>
+        <button data-sec="ladder" data-i18n="ladderNav">Discount ladder</button>
+        <button data-sec="stratacc" data-i18n="stratAccNav">Freight accounts</button>
+        <button data-sec="odoo" data-i18n="odooNav">Odoo</button>
+        <button data-sec="fp" data-i18n="fpSection">File fingerprint</button>
+        <button data-sec="sub" data-i18n="subNav">Subscription</button>
+        <button data-sec="licen" data-i18n="licNav">Licences</button>
+        <button data-sec="about" data-i18n="about">About</button>
+      </nav>
+      <div class="modal-body settings" id="setPane">
+      <div class="set-results" id="setResults" hidden></div>
+      <section class="set-sec" data-sec="general">
+        <h3 data-i18n="general">General</h3>
+        <label class="row"><span data-i18n="theme">Theme</span>
+          <div class="seg" id="segTheme">
+            <button data-v="dark" data-i18n="dark">Dark</button>
+            <button data-v="light" data-i18n="light">Light</button>
+          </div>
+        </label>
+        <label class="row"><span data-i18n="language">Language</span>
+          <div class="seg" id="segLang">
+            <button data-v="en">English</button>
+            <button data-v="ar">العربية</button>
+          </div>
+        </label>
+        <label class="row"><span data-i18n="modeLightDark">Light / dark</span>
+          <div class="seg" id="segMode">
+            <button data-v="dark" data-i18n="dark">Dark</button>
+            <button data-v="light" data-i18n="light">Light</button>
+          </div>
+        </label>
+        <label class="row"><span data-i18n="progFont">Program font</span>
+          <div class="sel-wrap"><select id="setFont" class="sel">
+            <option value="Segoe UI">Segoe UI</option>
+            <option value="Cairo">Cairo</option>
+            <option value="Tahoma">Tahoma</option>
+            <option value="Arial">Arial</option>
+            <option value="Noto Kufi Arabic">Noto Kufi Arabic</option>
+            <option value="Verdana">Verdana</option>
+          </select></div>
+        </label>
+        <label class="row"><span data-i18n="numShape">Number shape</span>
+          <div class="sel-wrap"><select id="setNumShape" class="sel">
+            <option value="en-US">1,234.56</option>
+            <option value="de-DE">1.234,56</option>
+            <option value="fr-FR">1 234,56</option>
+            <option value="plain">1234.56</option>
+          </select></div>
+        </label>
+        <label class="row"><span data-i18n="curSide">Currency symbol</span>
+          <div class="seg" id="segCurPos">
+            <button data-v="after" data-i18n="afterNumber">After the number</button>
+            <button data-v="before" data-i18n="beforeNumber">Before the number</button>
+          </div>
+        </label>
+        <label class="row"><span data-i18n="reviewStd">Review standard</span>
+          <div class="seg" id="segStd">
+            <button data-v="ifrs">IFRS</button>
+            <button data-v="gaap">US GAAP</button>
+          </div>
+        </label>
+      </section>
+
+      <section class="set-sec" data-sec="company">
+        <h3 data-i18n="company">Company</h3>
+        <label class="row"><span data-i18n="companyName">Company name</span>
+          <input class="inp" id="setCompany" maxlength="60" />
+        </label>
+        <p class="hint" data-i18n="companyHint">Appears on every exported file and on the stamp.</p>
+        <div id="setLinks"></div>
+        <div id="setFonts"></div>
+        <div id="setPalette"></div>
+        <label class="row"><span data-i18n="fiscalYear">Fiscal year starts</span>
+          <div class="sel-wrap"><select id="setFiscal" class="sel"></select></div>
+        </label>
+        <h3 data-i18n="idSection" style="margin-top:22px">Your details on the report</h3>
+        <p class="hint" data-i18n="idHint">One record, used on the report, on the About page and in the guide. Change it here and it changes everywhere.</p>
+        <label class="row"><span data-i18n="idName">Name</span>
+          <input class="inp" id="idName" maxlength="60" />
+        </label>
+        <label class="row"><span data-i18n="idTitle">Title</span>
+          <input class="inp" id="idTitle" maxlength="60" />
+        </label>
+        <label class="row"><span data-i18n="idPhone">Phone</span>
+          <input class="inp" id="idPhone" dir="ltr" maxlength="30" />
+        </label>
+        <label class="row"><span data-i18n="idLinkedin">LinkedIn link</span>
+          <input class="inp" id="idLinkedin" dir="ltr" maxlength="120" />
+        </label>
+      </section>
+
+      <section class="set-sec" data-sec="currency">
+        <h3 data-i18n="currency">Currency</h3>
+        <div class="row"><span data-i18n="currencyPick">Active currency</span>
+          <button class="cur-btn" id="curBtn" type="button">
+            <span class="cur-sym" id="curSym"></span>
+            <span class="cur-name" id="curName"></span>
+            <span class="cur-code" id="curCode"></span>
+            <span class="ic cur-caret" data-ic="caret"></span>
+          </button>
+        </div>
+        <div class="cur-list" id="curList" hidden></div>
+        <label class="row"><span data-i18n="decimals">Decimals</span>
+          <div class="sel-wrap"><select id="setDecimals" class="sel">
+            <option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
+          </select></div>
+        </label>
+        <label class="row"><span data-i18n="compact">Compact big numbers</span>
+          <input type="checkbox" id="setCompact" class="chk" />
+        </label>
+        <p class="hint" id="curExample"></p>
+      </section>
+
+      <section class="set-sec" data-sec="stamp">
+        <h3 data-i18n="sigSection">Stamp and signature</h3>
+        <p class="hint" data-i18n="sigHint">Your stamp appears on every file you export.</p>
+        <div class="stamp-wrap">
+          <div class="stamp-preview" id="stampPreview"></div>
+          <div class="stamp-fields">
+            <p class="hint" data-i18n="stampNameHint" style="margin:0 0 6px">The name and title on the stamp come from your details in Company.</p>
+            <label class="row"><span data-i18n="stampContact">Contact line</span><input class="inp" id="stampContact" maxlength="40" /></label>
+            <label class="row"><span data-i18n="stampShape">Shape</span>
+              <div class="seg" id="segShape">
+                <button data-v="round" data-i18n="stampRound">Round</button>
+                <button data-v="rect" data-i18n="stampRect">Rectangle</button>
+              </div>
+            </label>
+            <label class="row"><span data-i18n="stampColour">Ink colour</span><div class="swatches" id="stampColours"></div></label>
+            <label class="row"><span data-i18n="stampSize">Size</span>
+              <div class="seg" id="segSize">
+                <button data-v="s" data-i18n="sizeS">Small</button>
+                <button data-v="m" data-i18n="sizeM">Medium</button>
+                <button data-v="l" data-i18n="sizeL">Large</button>
+              </div>
+            </label>
+          </div>
+        </div>
+        <h4 class="set-sub" data-i18n="brandImages">Pictures</h4>
+        <p class="hint" data-i18n="brandImagesHint">The same pictures the report panel uses: what you put here is what the report, the PDF and the Word file carry.</p>
+        <div class="brand-grid" id="brandGrid"></div>
+      </section>
+
+      <section class="set-sec" data-sec="brandimg" hidden></section>
+
+      <section class="set-sec" data-sec="lock">
+        <h3 data-i18n="lockSection">Stop editing with a password</h3>
+        <p class="hint" data-i18n="lockHint">A password stops cells being edited after export.</p>
+        <label class="row"><span data-i18n="lockDefault">On by default</span><input type="checkbox" id="setLockDefault" class="chk" /></label>
+        <div class="row"><span data-i18n="lockPw">Export password</span>
+          <button class="btn" id="setPwSave" type="button" data-i18n="lockPwSet">Set password</button>
+        </div>
+        <div class="pw-edit" id="pwEdit" hidden>
+          <input class="inp" id="setPw" type="password" autocomplete="new-password" />
+          <button class="btn primary" id="setPwKeep" type="button" data-i18n="save">Save</button>
+        </div>
+        <p class="hint" id="pwState"></p>
+      </section>
+
+      <section class="set-sec" data-sec="stratacc">
+        <h3 data-i18n="stratAccSection">Freight and commission accounts</h3>
+        <p class="hint" data-i18n="stratAccHint">The strategy page spreads freight and commission over the month's orders. The program proposes the accounts whose name or type says freight/shipping (and commission), and you confirm them here once. Change them any time.</p>
+        <div class="row"><span data-i18n="stratAccFreight">Freight accounts</span><select class="sel" id="stratFreightSel" multiple size="5"></select></div>
+        <div class="row"><span data-i18n="stratAccComm">Commission accounts</span><select class="sel" id="stratCommSel" multiple size="5"></select></div>
+        <div class="row"><span data-i18n="stratAccIndirect">Indirect expenses</span><select class="sel" id="stratIndirectSel" multiple size="5"></select></div>
+        <div class="row"><span></span>
+          <button class="btn" id="stratAccProbe" type="button" data-i18n="stratAccProbe">Read the proposed accounts</button>
+          <button class="btn primary" id="stratAccSave" type="button" data-i18n="save">Save</button>
+        </div>
+        <p class="hint" id="stratAccMsg" hidden></p>
+      </section>
+
+      <section class="set-sec" data-sec="ladder">
+        <h3 data-i18n="ladderSection">Discount ladder</h3>
+        <p class="hint" data-i18n="ladderHint">Your ladder, not the program's: each step says from which purchase value a customer earns a discount, and how much. The sales page places each customer on it and shows what the discount costs you.</p>
+        <div id="ladderRows"></div>
+        <div class="row"><span data-i18n="ladderMode">Measured on</span>
+          <select class="sel" id="ladderMode"><option value="period" data-i18n="ladderPeriod">The period on screen</option><option value="year" data-i18n="ladderYear">The customer's total since the start of the year</option></select>
+        </div>
+        <div class="row"><span></span><button class="btn primary" id="ladderSave" type="button" data-i18n="save">Save</button></div>
+        <p class="hint" id="ladderMsg" hidden></p>
+      </section>
+
+      <section class="set-sec" data-sec="applock">
+        <h3 data-i18n="appLockSection">Program password</h3>
+        <p class="hint" data-i18n="appLockHint">The program asks for this password when it opens, after a period with no use, and when its window is minimised. It is a separate password from the export password above and from the seller's activation code.</p>
+        <div class="row"><span data-i18n="appLockState">State</span><b id="appLockState">—</b></div>
+        <label class="row"><span data-i18n="appLockIdle">Lock after (minutes with no use)</span><input class="inp" id="appLockIdle" type="number" min="1" max="120" step="1" value="10" /></label>
+        <div class="row"><span data-i18n="appLockPw">Code</span>
+          <button class="btn" id="appLockBtn" type="button" data-i18n="appLockSet">Set a password</button>
+        </div>
+        <div class="pw-edit applock-edit" id="appLockEdit" hidden>
+          <label class="row" id="appLockOldRow" hidden><span data-i18n="appLockOldL">Current password</span>
+            <input class="inp" id="appLockOld" type="password" autocomplete="current-password" /></label>
+          <label class="row"><span data-i18n="appLockNewL">New password</span>
+            <input class="inp" id="appLockNew" type="password" autocomplete="new-password" /></label>
+          <label class="row"><span data-i18n="appLockNew2L">Repeat the new password</span>
+            <input class="inp" id="appLockNew2" type="password" autocomplete="new-password" /></label>
+          <label class="row"><span data-i18n="appLockWordL">Type the confirmation word</span>
+            <input class="inp" id="appLockWord" type="text" autocomplete="off" spellcheck="false" /></label>
+          <div class="row"><span></span>
+            <button class="btn primary" id="appLockSave" type="button" data-i18n="save">Save</button>
+            <button class="btn" id="appLockCancel" type="button" data-i18n="cancel">Cancel</button>
+          </div>
+        </div>
+        <div class="lock-rec" id="appLockRec" hidden>
+          <p>كود الاسترجاع — اكتبه دلوقتي واحتفظ بيه. لو نسيت كود البرنامج، هو الطريق الوحيد ترجع بيه، ومش هيتعرض تاني.</p>
+          <p>Recovery code - write it down now. It is the only way back if you forget the code, and it is not shown again.</p>
+          <b id="appLockRecCode" dir="ltr">----</b>
+          <button class="btn primary" id="appLockRecGot" type="button">كتبته / I wrote it down</button>
+        </div>
+        <p class="warn" id="appLockWarn"></p>
+        <p class="hint" id="appLockMsg" hidden></p>
+        <div class="row" id="appLockOffRow" hidden><span data-i18n="appLockOff">Turn it off</span>
+          <input class="inp" id="appLockOffPw" type="password" autocomplete="current-password" />
+          <button class="btn" id="appLockOff" type="button" data-i18n="appLockRemove">Turn the password off</button>
+        </div>
+      </section>
+
+      <section class="set-sec" data-sec="fp">
+        <h3 data-i18n="fpSection">File fingerprint</h3>
+        <p class="hint" data-i18n="fpHint">The fingerprint is saved inside the file.</p>
+        <div class="row"><span data-i18n="fpCheck">Check a returned file</span>
+          <button class="btn" id="btnVerify" type="button" data-i18n="fpCheckBtn">Choose file…</button>
+        </div>
+      </section>
+
+      <section class="set-sec" data-sec="sub">
+        <h3 data-i18n="subNav">Subscription</h3>
+        <div id="subBody"></div>
+      </section>
+
+      <section class="set-sec" data-sec="licen">
+        <h3 data-i18n="licNav">Licences</h3>
+        <p class="hint" data-i18n="licIntro">Ledgrix is built on open-source components. Their licences are reproduced in full below and ship with the program.</p>
+        <pre class="licen-text" id="licenText"></pre>
+        <button class="btn ghost-btn" id="licenOpen" data-i18n="licOpen">Show the file on disk</button>
+      </section>
+      <section class="set-sec" data-sec="odoo">
+        <h3 data-i18n="odooNav">Odoo</h3>
+        <p class="hint" data-i18n="odooIntro">Read a trial balance straight from your Odoo. The program only reads: nothing is ever written back to your Odoo.</p>
+        <p class="hint" id="odooStatus"></p>
+        <label class="row"><span data-i18n="odooUrl">Odoo address</span>
+          <input class="inp" id="odooUrl" dir="ltr" spellcheck="false" placeholder="https://yourcompany.odoo.com" />
+        </label>
+        <label class="row"><span data-i18n="odooDb">Database</span>
+          <input class="inp" id="odooDb" dir="ltr" spellcheck="false" />
+        </label>
+        <label class="row"><span data-i18n="odooUser">User</span>
+          <input class="inp" id="odooUser" dir="ltr" spellcheck="false" />
+        </label>
+        <label class="row"><span data-i18n="odooKey">API key</span>
+          <input class="inp" id="odooKey" type="password" dir="ltr" spellcheck="false" autocomplete="off" />
+        </label>
+        <p class="hint" id="odooKeyState"></p>
+        <div id="odooForgetBox" hidden>
+          <button class="btn" id="odooForget" data-i18n="odooForget">Disconnect and forget the key</button>
+          <div id="odooForgetAsk" hidden>
+            <p class="hint" id="odooForgetText"></p>
+            <div class="odoo-actions">
+              <button class="btn" id="odooForgetYes" data-i18n="odooForgetYes">Remove the key and disconnect</button>
+              <button class="btn" id="odooForgetNo" data-i18n="odooForgetNo">Cancel</button>
+            </div>
+          </div>
+        </div>
+        <p class="hint" id="odooForgetDone" hidden></p>
+        <label class="row"><span data-i18n="odooRange">Period</span>
+          <div class="sel-wrap"><select id="odooRange" class="sel">
+            <option value="ytd" data-i18n="odooThisYear">This fiscal year to date</option>
+            <option value="month" data-i18n="odooRangeMonth">Month</option>
+            <option value="quarter" data-i18n="odooRangeQuarter">Quarter</option>
+            <option value="fy" data-i18n="odooRangeFy">Fiscal year</option>
+            <option value="last" data-i18n="odooLastYear">Last fiscal year</option>
+            <option value="custom" data-i18n="odooRangeCustom">Custom range</option>
+            <option value="all" data-i18n="odooAll">All posted entries</option>
+          </select></div>
+        </label>
+        <div id="odooMonthRow" hidden><label class="row"><span data-i18n="odooRangeMonth">Month</span>
+          <input class="inp" id="odooMonth" type="month" dir="ltr" />
+        </label></div>
+        <div id="odooQuarterRow" hidden><label class="row"><span data-i18n="odooRangeQuarter">Quarter</span>
+          <div class="sel-wrap"><select id="odooQYear" class="sel"></select></div>
+          <div class="sel-wrap"><select id="odooQuarter" class="sel">
+            <option value="1">Q1</option><option value="2">Q2</option>
+            <option value="3">Q3</option><option value="4">Q4</option>
+          </select></div>
+        </label></div>
+        <div id="odooFyRow" hidden><label class="row"><span data-i18n="odooRangeFy">Fiscal year</span>
+          <div class="sel-wrap"><select id="odooFYear" class="sel"></select></div>
+        </label></div>
+        <div id="odooCustomRow" hidden>
+          <label class="row"><span data-i18n="odooFrom">From</span>
+            <input class="inp" id="odooFrom" type="date" dir="ltr" />
+          </label>
+          <label class="row"><span data-i18n="odooTo">To</span>
+            <input class="inp" id="odooTo" type="date" dir="ltr" />
+          </label>
+        </div>
+        <label class="row" id="odooCompanyRow" hidden><span data-i18n="odooCompany">Company</span>
+          <div class="sel-wrap"><select id="odooCompany" class="sel"></select></div>
+        </label>
+        <p class="hint" id="odooCompanyNote" hidden></p>
+        <div class="odoo-actions">
+          <button class="btn" id="odooTest" data-i18n="odooTest">Test the connection</button>
+          <button class="btn primary" id="odooRead" data-i18n="odooRead">Read from Odoo</button>
+          <!-- one connection and one read: these three are the steps that read makes, kept in the
+               page so the read can drive them, and out of his way so he does not have to choose -->
+          <button class="btn" id="odooFetch" data-i18n="odooFetch" hidden>Read the trial balance</button>
+          <button class="btn" id="odooSync" data-i18n="odooSync" hidden>Read everything and keep a copy</button>
+          <button class="btn" id="odooDocs" data-i18n="odooDocs" hidden>Read the documents and keep a copy</button>
+        </div>
+        <p class="hint odoo-msg" id="odooMsg"></p>
+        <p class="hint odoo-reads-line" id="odooReadsLine"></p>
+        <details class="odoo-more">
+          <summary data-i18n="odooReadsMore">What was read, and the copies kept</summary>
+        <div id="odooReads" class="odoo-reads"></div>
+        <div id="odooCoa" class="odoo-coa"></div>
+        <div id="odooOut" hidden></div>
+        <h4 class="odoo-h" data-i18n="odooKept">Copies kept on this computer</h4>
+        <p class="hint" data-i18n="odooKeptHint">A copy holds the journal items of one company and one period. It stays on this computer and is never sent anywhere. Refresh reads it again from Odoo.</p>
+        <div id="odooKeptList"></div>
+        </details>
+      </section>
+
+      <section class="set-sec" data-sec="about">
+        <h3 data-i18n="about">About</h3>
+        <div class="perf" id="perfBox" hidden>
+          <h4 data-i18n="perfTitle">Timing</h4>
+          <p class="hint" data-i18n="perfIntro">Times each phase of opening a saved copy, drawing the products page, building the report and writing the Excel. Counts only: no names, no paths, no figures, and nothing is sent anywhere.</p>
+          <div class="upd-actions">
+            <button class="btn" id="perfRun" data-i18n="perfRun">Show the timings</button>
+            <button class="btn" id="perfCopy" data-i18n="perfCopy" hidden>Copy</button>
+          </div>
+          <textarea class="inp perf-out" id="perfOut" dir="ltr" spellcheck="false" rows="8" hidden></textarea>
+        </div>
+        <div class="about" id="aboutBox"></div>
+        <div class="upd" id="updBox">
+          <h4 data-i18n="updTitle">Updates</h4>
+          <p class="hint" data-i18n="updIntro">Small updates: only the files that changed are downloaded, and your data and your saved Odoo copies stay exactly as they are.</p>
+          <!-- the address is fixed inside the copy, one per channel: nothing here for him to fill -->
+          <input class="inp" id="updUrl" type="hidden" hidden dir="ltr" spellcheck="false" />
+          <div class="upd-actions">
+            <button class="btn" id="updCheckBtn" data-i18n="updCheck">Check for updates</button>
+            <button class="btn primary" id="updApplyBtn" hidden data-i18n="updInstall">Install the update</button>
+            <button class="btn" id="updFileBtn" data-i18n="updFromFile">Install from a file</button>
+          </div>
+          <p class="hint" id="updState"></p>
+        </div>
+      </section>
+      </div>
+    </div>
+    <footer>
+      <button class="btn primary" id="settingsDone" data-i18n="done">Done</button>
+    </footer>
+  </div>
+</div>
+
+<div class="modal-back" id="expBack" hidden>
+  <div class="modal">
+    <header>
+      <h2 data-i18n="expTitle">Export options</h2>
+      <button class="icon-btn" id="expClose"><span class="ic" data-ic="close"></span></button>
+    </header>
+    <div class="modal-body">
+      <label class="row"><span data-i18n="expStamp">Add my stamp</span><input type="checkbox" id="expStamp" class="chk" /></label>
+      <p class="hint" data-i18n="expStampHint">A mark of who issued the file. It is not protection.</p>
+      <label class="row" id="expLockRow"><span data-i18n="expLock">Stop editing with a password</span><input type="checkbox" id="expLock" class="chk" /></label>
+      <p class="hint" id="expLockHint" data-i18n="expLockHint">Stops cells being edited. The file stays readable and copyable.</p>
+      <div class="pw-edit" id="expPwRow" hidden>
+        <input class="inp" id="expPw" type="password" autocomplete="off" />
+        <button class="btn" id="expPwSaved" type="button" data-i18n="useSaved">Use saved</button>
+      </div>
+      <div class="fp-line" id="expFp"></div>
+      <label class="row"><span data-i18n="expRemember">Keep these choices as default</span><input type="checkbox" id="expRemember" class="chk" /></label>
+    </div>
+    <footer>
+      <button class="btn" id="expCancel" data-i18n="cancel">Cancel</button>
+      <button class="btn export" id="expGo" data-i18n="export">Export</button>
+    </footer>
+  </div>
+</div>
+
+<div class="modal-back" id="verBack" hidden>
+  <div class="modal wide">
+    <header>
+      <h2 data-i18n="verTitle">Check an exported file</h2>
+      <button class="icon-btn" id="verClose"><span class="ic" data-ic="close"></span></button>
+    </header>
+    <div class="modal-body" id="verBody"></div>
+    <footer>
+      <button class="btn" id="verPick" data-i18n="verPick">Choose file…</button>
+      <button class="btn primary" id="verDone" data-i18n="done">Done</button>
+    </footer>
+  </div>
+</div>
+
+<div id="printHead" class="print-head" hidden></div>
+
+<div class="expand-back" id="expandBack" hidden>
+  <div class="expand-head">
+    <h2 id="expandTitle"></h2>
+    <button class="icon-btn" id="expandClose"><span class="ic" data-ic="close"></span></button>
+  </div>
+  <div class="expand-body" id="expandBody"></div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+<div class="loading" id="loading" hidden><div class="spinner"></div><span id="loadingText">Reading file…</span></div>
+
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="vendor/echarts.min.js"></script>
+<script src="js/modreg.js"></script>
+<script src="js/currency.js"></script>
+<script src="js/sig.js"></script>
+<script src="js/check.js"></script>
+<script src="js/util.js"></script>
+<script src="js/data.js"></script>
+<script src="js/periods.js"></script>
+<script src="js/rates.js"></script>
+<script src="data/themes-data.js"></script>
+<script src="js/themes.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/fa-dict.js"></script>
+<script src="js/fa-map.js"></script>
+<script src="js/fa-guard.js"></script>
+  <script src="js/fa-confirm.js"></script>
+  <script src="js/fa-line.js"></script>
+  <script src="js/fa-metric.js"></script>
+<script src="js/fa-ratio.js"></script>
+<script src="js/facts.js"></script>
+<script src="js/dash-stmt.js"></script>
+<script src="js/fa-learn-a.js"></script>
+<script src="js/fa-learn-b.js"></script>
+<script src="js/fa-learn-c.js"></script>
+<script src="js/fc.js"></script>
+<script src="js/fmodel.js"></script>
+<script src="js/fmodel-ui.js"></script>
+<script src="js/biz.js"></script>
+<script src="js/inv.js"></script>
+<script src="js/prod.js"></script>
+<script src="js/pdf-in.js"></script>
+<script src="js/pdf-confirm.js"></script>
+<script src="js/report.js"></script>
+<script src="js/report-fonts.js"></script>
+<script src="js/export.js"></script>
+<script src="js/lic.js"></script>
+<script src="js/regui.js"></script>
+<script src="js/explain.js"></script>
+<script src="js/map.js"></script>
+<script src="js/guide.js"></script>
+<script src="js/acct.js"></script>
+<script src="js/acct-rep.js"></script>
+<script src="js/perf.js"></script>
+<script src="js/fa-ui.js"></script>
+<script src="js/bookscheck.js"></script>
+<script src="js/alerts.js"></script>
+<script src="js/health.js"></script>
+<script src="js/materiality.js"></script>
+<script src="js/zakat.js"></script>
+<script src="js/statutory.js"></script>
+<script src="js/minutes.js"></script>
+<script src="js/pnl.js"></script>
+<script src="js/fa-calc.js"></script>
+<script src="js/fa-tree.js"></script>
+<script src="js/fa-cf.js"></script>
+<script src="js/fa-age.js"></script>
+<script src="js/fa-plan.js"></script>
+<script src="js/fa-val.js"></script>
+<script src="js/fa-val2.js"></script>
+<script src="js/fa-ui2.js"></script>
+  <script src="js/fa-export.js"></script>
+<script src="data/report-ar.js"></script>
+<script src="data/report-en.js"></script>
+<script src="js/report-lang.js"></script>
+<script src="js/ratio-rules.js"></script>
+<script src="js/report-theme.js"></script>
+<script src="js/page-exp.js"></script>
+<script src="js/xl-formulas.js"></script>
+<script src="js/client-report.js"></script>
+<script src="js/bookrep.js"></script>
+<script src="js/biz-ui.js"></script>
+<script src="js/prod-ui.js"></script>
+<script src="js/mkt-ui.js"></script>
+<script src="js/gw-data.js"></script>
+<script src="js/settle-read.js"></script>
+<script src="js/gw.js"></script>
+<script src="js/gw-ui.js"></script>
+  <script src="js/cols.js"></script>
+<script src="js/table-fit.js"></script>
+<script src="js/xl.js"></script>
+<script src="js/samples.js"></script>
+<script src="js/xl-live.js"></script>
+<script src="js/xl-report.js"></script>
+<script src="js/fa-start.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/src-profile.js"></script>
+<script src="data/ifrs-rules.js"></script>
+<script src="data/gaap-rules.js"></script>
+<script src="js/std-checks-data.js"></script>
+<script src="js/std-checks.js"></script>
+<script src="js/std-facts.js"></script>
+<script src="js/std-ui.js"></script>
+<script src="js/ifrs-checks.js"></script>
+<script src="js/ifrs.js"></script>
+<script src="js/insight.js"></script>
+<script src="data/sample.js"></script>
+<script src="data/i18n-en.js"></script>
+<script src="js/table-exp.js"></script>
+<script src="js/strategy.js"></script>
+<script src="js/applock.js"></script>
+<script src="js/busy.js"></script>
+<script src="js/app.js"></script>
+<script src="js/search.js"></script>
+<script src="js/invoice.js"></script>
+<script src="js/nav-tree.js"></script>
+<script src="js/tsort.js"></script>
+<script src="js/reload.js"></script>
+<script src="js/period-ui.js"></script>
+</body>
+</html>
