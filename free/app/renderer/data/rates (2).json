@@ -1,0 +1,1449 @@
+{
+ "version": 1,
+ "checked": "2026-12-06",
+ "note": {
+  "en": "Every rate here carries the authority it came from and the day it was checked. An entry marked unverified has no value at all, so no page can print a number for it. Correct this file without touching the program: a rates.json in the user's settings folder replaces this one.",
+  "ar": "كل نسبة هنا معاها مصدرها واليوم اللي اتراجعت فيه. أي بند غير متحقق منه مفيش له قيمة خالص، فمفيش صفحة تقدر تطبع رقم له. صحّح الملف ده من غير ما تلمس البرنامج: ملف rates.json في مجلد إعدادات المستخدم بيحل محل ده."
+ },
+ "regimes": [
+  {
+   "id": "eg",
+   "en": "Egypt",
+   "ar": "مصر",
+   "currency": "EGP",
+   "framework": {
+    "en": "Egyptian Accounting Standards",
+    "ar": "معايير المحاسبة المصرية"
+   },
+   "fiscalYear": {
+    "en": "calendar year unless the company sets otherwise",
+    "ar": "السنة الميلادية إلا لو الشركة حددت غير كده"
+   }
+  },
+  {
+   "id": "sa",
+   "en": "Saudi Arabia",
+   "ar": "السعودية",
+   "currency": "SAR",
+   "framework": {
+    "en": "IFRS as endorsed in the Kingdom",
+    "ar": "المعايير الدولية كما هي معتمدة في المملكة"
+   },
+   "fiscalYear": {
+    "en": "calendar year unless the company sets otherwise",
+    "ar": "السنة الميلادية إلا لو الشركة حددت غير كده"
+   }
+  }
+ ],
+ "kinds": [
+  {
+   "id": "cit",
+   "en": "Corporate income tax",
+   "ar": "ضريبة دخل الشركات"
+  },
+  {
+   "id": "vat",
+   "en": "VAT",
+   "ar": "ضريبة القيمة المضافة"
+  },
+  {
+   "id": "wht",
+   "en": "Withholding",
+   "ar": "الخصم والإضافة"
+  },
+  {
+   "id": "payroll",
+   "en": "Payroll tax",
+   "ar": "ضريبة المرتبات"
+  },
+  {
+   "id": "social",
+   "en": "Social insurance",
+   "ar": "التأمينات الاجتماعية"
+  },
+  {
+   "id": "depreciation",
+   "en": "Depreciation",
+   "ar": "الإهلاك"
+  },
+  {
+   "id": "zakat",
+   "en": "Zakat",
+   "ar": "الزكاة"
+  },
+  {
+   "id": "inventory",
+   "en": "Inventory",
+   "ar": "المخزون"
+  }
+ ],
+ "entries": [
+  {
+   "regime": "eg",
+   "kind": "cit",
+   "key": "eg.cit.standard",
+   "en": "Corporate income tax, standard rate",
+   "ar": "ضريبة دخل الشركات، النسبة العامة",
+   "value": 22.5,
+   "unit": "%",
+   "basis": {
+    "en": "of net annual profit",
+    "ar": "من صافي الربح السنوي"
+   },
+   "source": "Income Tax Law 91/2005, Art 49 · Deloitte Egypt Tax Highlights 2026 (June 2026) · PwC Egypt summary (17 Aug 2026)",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2005-06-09",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "cit",
+   "key": "eg.cit.special.suez_egpc_cbe",
+   "en": "Suez Canal Authority, EGPC and the Central Bank",
+   "ar": "هيئة قناة السويس والهيئة العامة للبترول والبنك المركزي",
+   "value": 40,
+   "unit": "%",
+   "basis": {
+    "en": "a separate rate, not an exception to the standard one",
+    "ar": "نسبة مستقلة، مش استثناء على النسبة العامة"
+   },
+   "source": "Income Tax Law 91/2005 · Deloitte Egypt Tax Highlights 2026",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2005-06-09",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "cit",
+   "key": "eg.cit.special.petroleum",
+   "en": "Petroleum exploration and production",
+   "ar": "البحث والتنقيب عن البترول وإنتاجه",
+   "value": 40.55,
+   "unit": "%",
+   "source": "Income Tax Law 91/2005 · Deloitte Egypt Tax Highlights 2026",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2005-06-09",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "cit",
+   "key": "eg.cit.branch.remittance",
+   "en": "Foreign company branch, remittance",
+   "ar": "فرع شركة أجنبية، تحويل الأرباح",
+   "value": 10,
+   "unit": "%",
+   "basis": {
+    "en": "on top of the 22.5% on the branch",
+    "ar": "بالإضافة إلى 22.5% على الفرع"
+   },
+   "source": "Income Tax Law 91/2005 · Deloitte Egypt Tax Highlights 2026",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2005-06-09",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "cit",
+   "key": "eg.cit.return.days",
+   "en": "Return due",
+   "ar": "ميعاد الإقرار",
+   "value": 120,
+   "unit": "days",
+   "basis": {
+    "en": "within four months of the financial year end",
+    "ar": "خلال أربعة شهور من نهاية السنة المالية"
+   },
+   "source": "Income Tax Law 91/2005 · PwC Egypt summary (17 Aug 2026)",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2005-06-09",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "cit",
+   "key": "eg.cit.small.band1",
+   "en": "Small business, turnover under EGP 500,000",
+   "ar": "الأعمال الصغيرة، رقم أعمال أقل من 500,000 ج.م",
+   "value": 0.4,
+   "unit": "%",
+   "basis": {
+    "en": "of turnover, not of profit",
+    "ar": "من رقم الأعمال، مش من الربح"
+   },
+   "source": "Law 6/2025, Art 10",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2025-01-01",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "cit",
+   "key": "eg.cit.small.band2",
+   "en": "Small business, EGP 500,000 to under 2,000,000",
+   "ar": "الأعمال الصغيرة، من 500,000 لأقل من 2,000,000 ج.م",
+   "value": 0.5,
+   "unit": "%",
+   "basis": {
+    "en": "of turnover",
+    "ar": "من رقم الأعمال"
+   },
+   "source": "Law 6/2025, Art 10",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2025-01-01",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "cit",
+   "key": "eg.cit.small.band3",
+   "en": "Small business, EGP 2,000,000 to under 3,000,000",
+   "ar": "الأعمال الصغيرة، من 2,000,000 لأقل من 3,000,000 ج.م",
+   "value": 0.75,
+   "unit": "%",
+   "basis": {
+    "en": "of turnover",
+    "ar": "من رقم الأعمال"
+   },
+   "source": "Law 6/2025, Art 10",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2025-01-01",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "cit",
+   "key": "eg.cit.small.band4",
+   "en": "Small business, EGP 3,000,000 to under 10,000,000",
+   "ar": "الأعمال الصغيرة، من 3,000,000 لأقل من 10,000,000 ج.م",
+   "value": 1,
+   "unit": "%",
+   "basis": {
+    "en": "of turnover",
+    "ar": "من رقم الأعمال"
+   },
+   "source": "Law 6/2025, Art 10",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2025-01-01",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "cit",
+   "key": "eg.cit.small.band5",
+   "en": "Small business, EGP 10,000,000 to 20,000,000",
+   "ar": "الأعمال الصغيرة، من 10,000,000 إلى 20,000,000 ج.م",
+   "value": 1.5,
+   "unit": "%",
+   "basis": {
+    "en": "of turnover",
+    "ar": "من رقم الأعمال"
+   },
+   "source": "Law 6/2025, Art 10",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2025-01-01",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "cit",
+   "key": "eg.cit.small.conditions",
+   "en": "Small business regime, conditions",
+   "ar": "نظام الأعمال الصغيرة، الشروط",
+   "value": "Returns filed on time and joining the e-invoice or e-receipt system",
+   "unit": "text",
+   "source": "Law 6/2025, Art 3",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2025-01-01",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "cit",
+   "key": "eg.cit.small.exclusions",
+   "en": "Small business regime, exclusions",
+   "ar": "نظام الأعمال الصغيرة، المستبعدون",
+   "value": "Professional consultancy where at least 90% of turnover comes from one or two clients",
+   "unit": "text",
+   "source": "Law 6/2025, Art 4",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2025-01-01",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "cit",
+   "key": "eg.cit.small.lockin",
+   "en": "Small business regime, lock-in",
+   "ar": "نظام الأعمال الصغيرة، الالتزام بالمدة",
+   "value": "Five years once elected",
+   "unit": "text",
+   "source": "Law 6/2025, Art 5",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2025-01-01",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "cit",
+   "key": "eg.cit.small.overshoot",
+   "en": "Small business regime, one year of overshoot",
+   "ar": "نظام الأعمال الصغيرة، تجاوز سنة واحدة",
+   "value": "One year of up to 20% overshoot keeps the 1.5% rate",
+   "unit": "text",
+   "source": "Law 6/2025",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2025-01-01",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "cit",
+   "key": "eg.cit.small.dividends",
+   "en": "Small business regime, dividends",
+   "ar": "نظام الأعمال الصغيرة، التوزيعات",
+   "value": "Dividends from the activity are not taxed again",
+   "unit": "text",
+   "source": "Law 6/2025, Art 9",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2025-01-01",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "vat",
+   "key": "eg.vat.standard",
+   "en": "VAT, standard rate",
+   "ar": "ضريبة القيمة المضافة، النسبة العامة",
+   "value": 14,
+   "unit": "%",
+   "source": "Law 67/2016 as amended",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2017-07-01",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "vat",
+   "key": "eg.vat.machinery",
+   "en": "VAT on machinery and equipment for production lines",
+   "ar": "ضريبة القيمة المضافة على الآلات والمعدات لخطوط الإنتاج",
+   "value": 5,
+   "unit": "%",
+   "source": "Law 67/2016 as amended",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2017-07-01",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "vat",
+   "key": "eg.vat.registration.threshold",
+   "en": "VAT registration threshold",
+   "ar": "حد التسجيل في ضريبة القيمة المضافة",
+   "source": "PwC Egypt summary (reviewed 17 Aug 2026) still shows EGP 500,000; several advisers report EGP 250,000 from 1 Jan 2026 under Resolution 281 of 2025. No primary text was read.",
+   "checked": "2026-12-06",
+   "status": "unverified",
+   "need": {
+    "en": "The registration threshold from the Egyptian Tax Authority or the resolution itself. Two readings (EGP 500,000 and EGP 250,000) are in circulation, so the page prints no threshold and does not tell a client whether to register.",
+    "ar": "حد التسجيل من مصلحة الضرائب المصرية أو من القرار نفسه. في رقمين متداولين (500,000 و250,000 ج.م)، فالصفحة مش بتطبع حد ومش بتقول للعميل يسجل ولا لأ."
+   }
+  },
+  {
+   "regime": "eg",
+   "kind": "vat",
+   "key": "eg.vat.return.period",
+   "en": "VAT return, filing cycle",
+   "ar": "إقرار ضريبة القيمة المضافة، دورة التقديم",
+   "value": "Monthly, within the following month",
+   "unit": "text",
+   "source": "Law 67/2016 · Unified Tax Procedures Law",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2017-07-01",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "vat",
+   "key": "eg.vat.form.layout",
+   "en": "Form 10 field layout",
+   "ar": "شكل إقرار نموذج 10",
+   "source": "Ministerial Decree 42 of 2026 (the decree was read, the new form was not obtained)",
+   "checked": "2026-12-06",
+   "status": "unverified",
+   "need": {
+    "en": "The current Form 10 layout from the Egyptian Tax Authority after Decree 42 of 2026. Until it is here the page computes the summary and prints no form.",
+    "ar": "شكل نموذج 10 الحالي من مصلحة الضرائب المصرية بعد القرار 42 لسنة 2026. لحد ما يوصل، الصفحة بتحسب الملخص ومش بتطبع نموذج."
+   }
+  },
+  {
+   "regime": "eg",
+   "kind": "vat",
+   "key": "eg.vat.input.blocked",
+   "en": "Input VAT, blocked items",
+   "ar": "ضريبة المدخلات، البنود الممنوعة",
+   "value": "Input VAT is blocked on exempt items and on schedule-tax goods and services",
+   "unit": "text",
+   "source": "Law 67/2016 as amended",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2017-07-01",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "wht",
+   "key": "eg.wht.domestic.contracting",
+   "en": "Withholding, contracting, supplies and purchases",
+   "ar": "الخصم والإضافة، المقاولات والتوريدات والمشتريات",
+   "value": 1,
+   "unit": "%",
+   "source": "Income Tax Law 91/2005, Art 59 · ministerial decrees",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2005-06-09",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "wht",
+   "key": "eg.wht.domestic.services",
+   "en": "Withholding, services",
+   "ar": "الخصم والإضافة، الخدمات",
+   "value": 3,
+   "unit": "%",
+   "source": "Income Tax Law 91/2005, Art 59 · ministerial decrees",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2005-06-09",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "wht",
+   "key": "eg.wht.domestic.commission",
+   "en": "Withholding, agency commission and brokerage",
+   "ar": "الخصم والإضافة، عمولة الوكالة والسمسرة",
+   "value": 5,
+   "unit": "%",
+   "source": "Income Tax Law 91/2005, Art 59 · ministerial decrees",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2005-06-09",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "wht",
+   "key": "eg.wht.domestic.threshold",
+   "en": "Withholding applies above",
+   "ar": "الخصم والإضافة بيبدأ من",
+   "value": 300,
+   "unit": "EGP",
+   "basis": {
+    "en": "on a payment above EGP 300",
+    "ar": "على أي دفعة أكتر من 300 ج.م"
+   },
+   "source": "Income Tax Law 91/2005, Art 59",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2005-06-09",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "wht",
+   "key": "eg.wht.domestic.return",
+   "en": "Withholding return",
+   "ar": "إقرار الخصم والإضافة",
+   "value": "Quarterly on Form 41, in April, July, October and January",
+   "unit": "text",
+   "source": "Income Tax Law 91/2005",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2005-06-09",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "wht",
+   "key": "eg.wht.abroad.interest_royalties_services",
+   "en": "Withholding abroad, interest, royalties and service fees",
+   "ar": "الخصم على المدفوعات للخارج، الفوائد والإتاوات وأتعاب الخدمات",
+   "value": 20,
+   "unit": "%",
+   "basis": {
+    "en": "paid to non-residents; treaty rates apply by certificate",
+    "ar": "على المدفوع لغير المقيمين، ونسب المعاهدات بتطبق بشهادة"
+   },
+   "source": "Income Tax Law 91/2005, Art 56",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2005-06-09",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "wht",
+   "key": "eg.wht.abroad.dividends",
+   "en": "Withholding abroad, dividends",
+   "ar": "الخصم على التوزيعات للخارج",
+   "value": 10,
+   "unit": "%",
+   "source": "Income Tax Law 91/2005, Art 56",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2005-06-09",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "wht",
+   "key": "eg.wht.abroad.dividends_listed",
+   "en": "Withholding abroad, dividends of listed shares",
+   "ar": "الخصم على توزيعات الأسهم المقيدة",
+   "value": 5,
+   "unit": "%",
+   "basis": {
+    "en": "shares listed on the Egyptian Exchange",
+    "ar": "أسهم مقيدة في البورصة المصرية"
+   },
+   "source": "Income Tax Law 91/2005, Art 56",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2005-06-09",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "wht",
+   "key": "eg.wht.abroad.remit",
+   "en": "Withholding abroad, remittance",
+   "ar": "الخصم للخارج، ميعاد التوريد",
+   "value": "The day after withholding",
+   "unit": "text",
+   "source": "Income Tax Law 91/2005, Art 56",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2005-06-09",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "payroll",
+   "key": "eg.payroll.exemption",
+   "en": "Annual salary exemption",
+   "ar": "الإعفاء السنوي للمرتبات",
+   "value": 20000,
+   "unit": "EGP",
+   "source": "Law 7/2024, Art 13(1) (ETA copy of the Gazette, read 2026-12-06)",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2024-01-01",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "payroll",
+   "key": "eg.payroll.bracket.rule",
+   "en": "Bracket eligibility above EGP 600,000",
+   "ar": "استحقاق الشرائح فوق 600,000 ج.م",
+   "source": "Law 7/2024, Art 8, Official Gazette 7 bis (a), 21 Feb 2024 (ETA copy read) · Andersen Egypt · NPI Egypt",
+   "checked": "2026-12-06",
+   "status": "verified",
+   "value": "Net income up to 600,000: all seven bands apply. Each step above (700,000, 800,000, 900,000, 1,200,000) drops the lowest remaining band, and the next band then starts from 1 on the whole income. Above 1,200,000 the 25% band covers the first 1,200,000 and 27.5% applies to the rest. Total net income is rounded down to the nearest 10.",
+   "unit": "text",
+   "note": {
+    "en": "Read from the Gazette table, not from the Tax Authority calculator. The page says so.",
+    "ar": "مقروءة من جدول الجريدة الرسمية، مش من حاسبة المصلحة. الصفحة بتقول كده."
+   }
+  },
+  {
+   "regime": "eg",
+   "kind": "social",
+   "key": "eg.social.employee",
+   "en": "Social insurance, employee share",
+   "ar": "التأمينات الاجتماعية، نصيب العامل",
+   "value": 11,
+   "unit": "%",
+   "source": "Social Insurance Law 148/2019 · Executive Regulations (PM Decree 2437/2021) · NPI Egypt (2026)",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2019-10-01",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "social",
+   "key": "eg.social.employer",
+   "en": "Social insurance, employer share",
+   "ar": "التأمينات الاجتماعية، نصيب صاحب العمل",
+   "value": 18.75,
+   "unit": "%",
+   "source": "Social Insurance Law 148/2019 · Executive Regulations (PM Decree 2437/2021) · NPI Egypt (2026)",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2019-10-01",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "social",
+   "key": "eg.social.managers",
+   "en": "Managers and board members",
+   "ar": "المديرون وأعضاء مجالس الإدارة",
+   "value": 21,
+   "unit": "%",
+   "basis": {
+    "en": "flat, on the maximum contribution wage, for those named in the commercial register",
+    "ar": "نسبة موحدة على الحد الأقصى لأجر الاشتراك، للمذكورين في السجل التجاري"
+   },
+   "source": "Social Insurance Law 148/2019 · NPI Egypt (9 Oct 2026) · OpenAccountants (secondary)",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2019-10-01",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "social",
+   "key": "eg.social.martyrs",
+   "en": "Martyrs Fund",
+   "ar": "صندوق الشهداء",
+   "value": 0.05,
+   "unit": "%",
+   "basis": {
+    "en": "of gross salary, deducted monthly",
+    "ar": "من الأجر الإجمالي، تخصم شهريًا"
+   },
+   "source": "Law 4/2021 · PwC Egypt individual summary (17 Aug 2026)",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2019-10-01",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "social",
+   "key": "eg.social.escalation",
+   "en": "Insurable wage floor and ceiling, escalation",
+   "ar": "حدي أجر الاشتراك، الزيادة السنوية",
+   "value": "The floor and ceiling rise 15% a year, rounded up to the next EGP 100: 2027 at EGP 3,200 and 19,300",
+   "unit": "text",
+   "source": "NOSI letter on contribution wage limits from 1 Jan 2027 (as quoted by aliateck.com) · Mercans (10 Nov 2026) · Executive Regulations Art 53",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2026-01-01",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "social",
+   "key": "eg.social.rates_2027",
+   "en": "Contribution rates from 1 January 2027",
+   "ar": "نسب الاشتراك من 1 يناير 2027",
+   "source": "Sources disagree: four report +1 point split between employer and employee (19.25 / 11.5), one reports no change",
+   "checked": "2026-12-06",
+   "status": "unverified",
+   "need": {
+    "en": "The NOSI letter itself. Until then the payroll page computes social insurance only for periods before 1 January 2027 and prints no 2027 rate.",
+    "ar": "خطاب الهيئة القومية للتأمين الاجتماعي نفسه. لحد ما يتأكد، صفحة المرتبات بتحسب التأمينات لفترات قبل 1 يناير 2027 بس ومش بتطبع نسبة 2027."
+   }
+  },
+  {
+   "regime": "eg",
+   "kind": "depreciation",
+   "key": "eg.dep.buildings",
+   "en": "Buildings, establishments, fixtures, ships and aircraft",
+   "ar": "المباني والمنشآت والتجهيزات والسفن والطائرات",
+   "value": 5,
+   "unit": "%",
+   "basis": {
+    "en": "straight line of cost",
+    "ar": "قسط ثابت من التكلفة"
+   },
+   "source": "Income Tax Law 91/2005, Art 25",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2005-06-09",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "depreciation",
+   "key": "eg.dep.intangibles",
+   "en": "Purchased intangibles, including goodwill",
+   "ar": "الأصول غير الملموسة المشتراة، بما فيها الشهرة",
+   "value": 10,
+   "unit": "%",
+   "basis": {
+    "en": "straight line",
+    "ar": "قسط ثابت"
+   },
+   "source": "Income Tax Law 91/2005, Art 25",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2005-06-09",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "depreciation",
+   "key": "eg.dep.computers",
+   "en": "Computers, information systems, software and data storage",
+   "ar": "أجهزة الحاسب ونظم المعلومات والبرمجيات ووسائط التخزين",
+   "value": 50,
+   "unit": "%",
+   "basis": {
+    "en": "declining balance",
+    "ar": "قسط متناقص"
+   },
+   "source": "Income Tax Law 91/2005, Art 25",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2005-06-09",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "depreciation",
+   "key": "eg.dep.other",
+   "en": "All other assets",
+   "ar": "كل الأصول الأخرى",
+   "value": 25,
+   "unit": "%",
+   "basis": {
+    "en": "declining balance",
+    "ar": "قسط متناقص"
+   },
+   "source": "Income Tax Law 91/2005, Art 25",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2005-06-09",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "depreciation",
+   "key": "eg.dep.excluded",
+   "en": "Not depreciated",
+   "ar": "لا يُهلك",
+   "value": "Land, artworks, antiquities, jewellery, and assets not depreciable by nature",
+   "unit": "text",
+   "source": "Income Tax Law 91/2005, Art 25",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2005-06-09",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "depreciation",
+   "key": "eg.dep.base",
+   "en": "The depreciable base",
+   "ar": "أساس الإهلاك",
+   "value": "Book value at the start of the period plus additions, less the year's depreciation, less disposal proceeds and compensation",
+   "unit": "text",
+   "source": "Income Tax Law 91/2005, Art 26",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2005-06-09",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "depreciation",
+   "key": "eg.dep.small_base",
+   "en": "Small base expensed in full",
+   "ar": "الأساس الصغير يُحمل بالكامل",
+   "value": 10000,
+   "unit": "EGP",
+   "basis": {
+    "en": "a base of EGP 10,000 or less is expensed in the year",
+    "ar": "أساس 10,000 ج.م أو أقل بيتحمل بالكامل في السنة"
+   },
+   "source": "Income Tax Law 91/2005, Art 26",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2005-06-09",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "depreciation",
+   "key": "eg.dep.first_year",
+   "en": "Optional first-year deduction",
+   "ar": "الخصم الإضافي للسنة الأولى",
+   "value": 30,
+   "unit": "%",
+   "basis": {
+    "en": "machinery and equipment used in production, on request to the Tax Authority and only with regular books",
+    "ar": "الآلات والمعدات المستخدمة في الإنتاج، بطلب للمصلحة وبس في حالة وجود دفاتر منتظمة"
+   },
+   "source": "Income Tax Law 91/2005, Art 27",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2005-06-09",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "inventory",
+   "key": "eg.inventory.standard",
+   "en": "Inventory measurement",
+   "ar": "قياس المخزون",
+   "value": "The lower of cost and net realisable value; FIFO or weighted average; LIFO is prohibited; write-downs and reversals",
+   "unit": "text",
+   "source": "IAS 2 · Egyptian Accounting Standards",
+   "checked": "2026-12-06",
+   "status": "verified"
+  },
+  {
+   "regime": "eg",
+   "kind": "inventory",
+   "key": "eg.inventory.tax_valuation",
+   "en": "Inventory valuation for tax",
+   "ar": "تقييم المخزون لأغراض الضريبة",
+   "source": "No article found",
+   "checked": "2026-12-06",
+   "status": "unverified",
+   "need": {
+    "en": "The Egyptian tax rule for inventory valuation: no article was found. Until one is, the page values stock on the accounting basis only and says so.",
+    "ar": "القاعدة الضريبية المصرية لتقييم المخزون: مفيش مادة اتلقيت. لحد ما تتلقى، الصفحة بتقيّم المخزون على الأساس المحاسبي بس وبتقول كده."
+   }
+  },
+  {
+   "regime": "sa",
+   "kind": "cit",
+   "key": "sa.cit.standard",
+   "en": "Corporate income tax, standard rate",
+   "ar": "ضريبة دخل الشركات، النسبة العامة",
+   "value": 20,
+   "unit": "%",
+   "source": "ZATCA · Income Tax Law",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2004-07-01",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "cit",
+   "key": "sa.cit.gas",
+   "en": "Natural gas investment",
+   "ar": "استثمار الغاز الطبيعي",
+   "value": 20,
+   "unit": "%",
+   "source": "ZATCA · Income Tax Law",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2004-07-01",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "cit",
+   "key": "sa.cit.branch.remittance",
+   "en": "Branch remittance",
+   "ar": "تحويلات الفروع",
+   "value": 5,
+   "unit": "%",
+   "source": "Deloitte Saudi Arabia Highlights 2026 (Jan 2026)",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2004-07-01",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "cit",
+   "key": "sa.cit.return.days",
+   "en": "Return due",
+   "ar": "ميعاد الإقرار",
+   "value": 120,
+   "unit": "days",
+   "basis": {
+    "en": "from the fiscal year end, with audited statements",
+    "ar": "من نهاية السنة المالية، مع قوائم مراجعة"
+   },
+   "source": "ZATCA · Income Tax Law",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2004-07-01",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "cit",
+   "key": "sa.cit.audit.threshold",
+   "en": "Certification by a licensed accountant",
+   "ar": "شهادة محاسب قانوني",
+   "value": 1000000,
+   "unit": "SAR",
+   "basis": {
+    "en": "where taxable income exceeds SAR 1m before expenses",
+    "ar": "لما الدخل الخاضع للضريبة يزيد عن مليون ريال قبل المصروفات"
+   },
+   "source": "ZATCA · Income Tax Law",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2004-07-01",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "cit",
+   "key": "sa.cit.loss.carry",
+   "en": "Loss carry-forward",
+   "ar": "ترحيل الخسائر",
+   "value": "Carried forward indefinitely, capped at 25% of annual taxable profit",
+   "unit": "text",
+   "source": "ZATCA · Income Tax Law",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2004-07-01",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "zakat",
+   "key": "sa.zakat.rate.hijri",
+   "en": "Zakat rate, Hijri year",
+   "ar": "نسبة الزكاة، السنة الهجرية",
+   "value": 2.5,
+   "unit": "%",
+   "basis": {
+    "en": "of the zakat base",
+    "ar": "من وعاء الزكاة"
+   },
+   "source": "ZATCA · Zakat Implementing Regulations",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2019-01-01",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "zakat",
+   "key": "sa.zakat.rate.gregorian",
+   "en": "Zakat rate, Gregorian year",
+   "ar": "نسبة الزكاة، السنة الميلادية",
+   "value": 2.5778,
+   "unit": "%",
+   "basis": {
+    "en": "of the zakat base",
+    "ar": "من وعاء الزكاة"
+   },
+   "source": "ZATCA · Zakat Implementing Regulations",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2019-01-01",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "zakat",
+   "key": "sa.zakat.formula",
+   "en": "How the Gregorian rate is derived",
+   "ar": "كيف تُشتق نسبة السنة الميلادية",
+   "value": "2.5% divided by the days in the Hijri year, times the actual days in the payer's year",
+   "unit": "text",
+   "source": "ZATCA · Zakat Implementing Regulations",
+   "checked": "2026-12-06",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "zakat",
+   "key": "sa.zakat.ownership",
+   "en": "Ownership decides the tax",
+   "ar": "الملكية هي اللي بتحدد الضريبة",
+   "value": "The Saudi and GCC shareholders' share is zakat; the non-Saudi share is 20% income tax",
+   "unit": "text",
+   "source": "ZATCA · Zakat Implementing Regulations",
+   "checked": "2026-12-06",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "zakat",
+   "key": "sa.zakat.base.lists",
+   "en": "Zakat base, additions and deductions",
+   "ar": "وعاء الزكاة، الإضافات والاستبعادات",
+   "source": "ZATCA · Zakat Implementing Regulations, Art 17 and 18 (the summary was read, the full lists were not)",
+   "checked": "2026-12-06",
+   "status": "unverified",
+   "need": {
+    "en": "The full zakat base additions and deductions lists under Art 17. Until they are here the page shows a working paper with editable lists and computes no base of its own.",
+    "ar": "قوائم الإضافات والاستبعادات الكاملة لوعاء الزكاة في المادة 17. لحد ما توصل، الصفحة بتعرض ورقة عمل بقوائم قابلة للتعديل ومش بتحسب وعاء من عندها."
+   }
+  },
+  {
+   "regime": "sa",
+   "kind": "vat",
+   "key": "sa.vat.standard",
+   "en": "VAT, standard rate",
+   "ar": "ضريبة القيمة المضافة، النسبة العامة",
+   "value": 15,
+   "unit": "%",
+   "source": "Royal Order A/638, from 1 July 2020 · ZATCA",
+   "checked": "2026-12-06",
+   "effectiveFrom": "2020-07-01",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "vat",
+   "key": "sa.vat.registration.mandatory",
+   "en": "Mandatory VAT registration",
+   "ar": "التسجيل الإلزامي في ضريبة القيمة المضافة",
+   "value": 375000,
+   "unit": "SAR",
+   "basis": {
+    "en": "annual turnover",
+    "ar": "رقم الأعمال السنوي"
+   },
+   "source": "ZATCA",
+   "checked": "2026-12-06",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "vat",
+   "key": "sa.vat.registration.voluntary",
+   "en": "Voluntary VAT registration",
+   "ar": "التسجيل الاختياري في ضريبة القيمة المضافة",
+   "value": 187500,
+   "unit": "SAR",
+   "basis": {
+    "en": "annual turnover",
+    "ar": "رقم الأعمال السنوي"
+   },
+   "source": "ZATCA",
+   "checked": "2026-12-06",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "vat",
+   "key": "sa.vat.return.period",
+   "en": "VAT return, filing cycle",
+   "ar": "إقرار ضريبة القيمة المضافة، دورة التقديم",
+   "value": "Monthly if revenue exceeds SAR 40m, otherwise quarterly, filed by the end of the following month",
+   "unit": "text",
+   "source": "ZATCA",
+   "checked": "2026-12-06",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "vat",
+   "key": "sa.vat.einvoicing",
+   "en": "E-invoicing",
+   "ar": "الفاتورة الإلكترونية",
+   "value": "Mandatory and integrated with ZATCA",
+   "unit": "text",
+   "source": "ZATCA",
+   "checked": "2026-12-06",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "wht",
+   "key": "sa.wht.management",
+   "en": "Withholding, management fees",
+   "ar": "الخصم، أتعاب الإدارة",
+   "value": 20,
+   "unit": "%",
+   "source": "ZATCA withholding guideline (May 2026) · Deloitte Doing Business in KSA (May 2026)",
+   "checked": "2026-12-06",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "wht",
+   "key": "sa.wht.royalties",
+   "en": "Withholding, royalties",
+   "ar": "الخصم، الإتاوات",
+   "value": 15,
+   "unit": "%",
+   "source": "ZATCA withholding guideline (May 2026) · Deloitte Doing Business in KSA (May 2026)",
+   "checked": "2026-12-06",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "wht",
+   "key": "sa.wht.dividends",
+   "en": "Withholding, dividends",
+   "ar": "الخصم، التوزيعات",
+   "value": 5,
+   "unit": "%",
+   "source": "ZATCA withholding guideline (May 2026) · Deloitte Doing Business in KSA (May 2026)",
+   "checked": "2026-12-06",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "wht",
+   "key": "sa.wht.rent",
+   "en": "Withholding, rent",
+   "ar": "الخصم، الإيجار",
+   "value": 5,
+   "unit": "%",
+   "source": "ZATCA withholding guideline (May 2026) · Deloitte Doing Business in KSA (May 2026)",
+   "checked": "2026-12-06",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "wht",
+   "key": "sa.wht.interest",
+   "en": "Withholding, loan charges and interest",
+   "ar": "الخصم، تكاليف القروض والفوائد",
+   "value": 5,
+   "unit": "%",
+   "source": "ZATCA withholding guideline (May 2026) · Deloitte Doing Business in KSA (May 2026)",
+   "checked": "2026-12-06",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "wht",
+   "key": "sa.wht.insurance",
+   "en": "Withholding, insurance and reinsurance",
+   "ar": "الخصم، التأمين وإعادة التأمين",
+   "value": 5,
+   "unit": "%",
+   "source": "ZATCA withholding guideline (May 2026) · Deloitte Doing Business in KSA (May 2026)",
+   "checked": "2026-12-06",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "wht",
+   "key": "sa.wht.technical",
+   "en": "Withholding, technical and consulting services",
+   "ar": "الخصم، الخدمات الفنية والاستشارية",
+   "value": 5,
+   "unit": "%",
+   "source": "ZATCA withholding guideline (May 2026) · Deloitte Doing Business in KSA (May 2026)",
+   "checked": "2026-12-06",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "wht",
+   "key": "sa.wht.air",
+   "en": "Withholding, air tickets and air or sea freight",
+   "ar": "الخصم، تذاكر الطيران والشحن الجوي والبحري",
+   "value": 5,
+   "unit": "%",
+   "source": "ZATCA withholding guideline (May 2026) · Deloitte Doing Business in KSA (May 2026)",
+   "checked": "2026-12-06",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "wht",
+   "key": "sa.wht.telecom",
+   "en": "Withholding, international telecom services",
+   "ar": "الخصم، خدمات الاتصالات الدولية",
+   "value": 5,
+   "unit": "%",
+   "source": "ZATCA withholding guideline (May 2026) · Deloitte Doing Business in KSA (May 2026)",
+   "checked": "2026-12-06",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "wht",
+   "key": "sa.wht.land_transport",
+   "en": "Withholding, land transport inside the Kingdom",
+   "ar": "الخصم، النقل البري داخل المملكة",
+   "value": 15,
+   "unit": "%",
+   "source": "ZATCA withholding guideline (May 2026) · Deloitte Doing Business in KSA (May 2026)",
+   "checked": "2026-12-06",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "wht",
+   "key": "sa.wht.other",
+   "en": "Withholding, any other payment",
+   "ar": "الخصم، أي دفعة أخرى",
+   "value": 15,
+   "unit": "%",
+   "source": "ZATCA withholding guideline (May 2026) · Deloitte Doing Business in KSA (May 2026)",
+   "checked": "2026-12-06",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "wht",
+   "key": "sa.wht.residents",
+   "en": "Withholding on residents",
+   "ar": "الخصم على المقيمين",
+   "value": "0% on dividends, interest, royalties and technical fees",
+   "unit": "text",
+   "source": "ZATCA withholding guideline, second version (May 2026)",
+   "checked": "2026-12-06",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "wht",
+   "key": "sa.wht.return",
+   "en": "Withholding return",
+   "ar": "إقرار الخصم",
+   "value": "Within the first ten days of the month following payment; annual return within 120 days",
+   "unit": "text",
+   "source": "ZATCA withholding guideline (May 2026) · Deloitte Doing Business in KSA (May 2026)",
+   "checked": "2026-12-06",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "depreciation",
+   "key": "sa.dep.buildings",
+   "en": "Fixed buildings",
+   "ar": "المباني الثابتة",
+   "value": 5,
+   "unit": "%",
+   "basis": {
+    "en": "declining balance",
+    "ar": "قسط متناقص"
+   },
+   "source": "ZATCA · Income Tax Law and Implementing Regulations",
+   "checked": "2026-12-06",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "depreciation",
+   "key": "sa.dep.industrial_buildings",
+   "en": "Industrial and agricultural movable buildings",
+   "ar": "المباني الصناعية والزراعية المتحركة",
+   "value": 10,
+   "unit": "%",
+   "basis": {
+    "en": "declining balance",
+    "ar": "قسط متناقص"
+   },
+   "source": "ZATCA · Income Tax Law and Implementing Regulations",
+   "checked": "2026-12-06",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "depreciation",
+   "key": "sa.dep.machinery",
+   "en": "Factories, machinery, equipment, computer programs, passenger cars and cargo vehicles",
+   "ar": "المصانع والآلات والمعدات وبرامج الحاسب وسيارات الركوب ومركبات الشحن",
+   "value": 25,
+   "unit": "%",
+   "basis": {
+    "en": "declining balance",
+    "ar": "قسط متناقص"
+   },
+   "source": "ZATCA · Income Tax Law and Implementing Regulations",
+   "checked": "2026-12-06",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "depreciation",
+   "key": "sa.dep.geological",
+   "en": "Geological surveying, drilling and exploration",
+   "ar": "المسح الجيولوجي والحفر والاستكشاف",
+   "value": 20,
+   "unit": "%",
+   "basis": {
+    "en": "declining balance",
+    "ar": "قسط متناقص"
+   },
+   "source": "ZATCA · Income Tax Law and Implementing Regulations",
+   "checked": "2026-12-06",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "depreciation",
+   "key": "sa.dep.other",
+   "en": "All other tangible and intangible assets, including furniture, aircraft, ships, trains and goodwill",
+   "ar": "كل الأصول الملموسة وغير الملموسة الأخرى، بما فيها الأثاث والطائرات والسفن والقطارات والشهرة",
+   "value": 10,
+   "unit": "%",
+   "basis": {
+    "en": "declining balance",
+    "ar": "قسط متناقص"
+   },
+   "source": "ZATCA · Income Tax Law and Implementing Regulations",
+   "checked": "2026-12-06",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "depreciation",
+   "key": "sa.dep.first_year",
+   "en": "Acquisition and disposal in the year",
+   "ar": "الاقتناء والاستبعاد في السنة",
+   "value": "50% of the amount enters the pool in the first year and 50% in the next",
+   "unit": "text",
+   "source": "ZATCA · Income Tax Law and Implementing Regulations",
+   "checked": "2026-12-06",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "depreciation",
+   "key": "sa.dep.straight_line",
+   "en": "Straight line for zakat payers",
+   "ar": "القسط الثابت لدافعي الزكاة",
+   "value": "Straight line is allowed for zakat payers",
+   "unit": "text",
+   "source": "ZATCA · Zakat Implementing Regulations",
+   "checked": "2026-12-06",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "depreciation",
+   "key": "sa.dep.guidance_2026",
+   "en": "Depreciation guidance under Art 17(5)(z)",
+   "ar": "إرشادات الإهلاك في المادة 17(5)(z)",
+   "source": "Reported by KPMG, September 2026 (not read at source)",
+   "checked": "2026-12-06",
+   "status": "unverified",
+   "need": {
+    "en": "ZATCA's September 2026 depreciation guidance under Art 17(5)(z), read at source. Until then the page uses the five categories above and says the guidance is not applied.",
+    "ar": "إرشادات الزكاة والضريبة للإهلاك في سبتمبر 2026 تحت المادة 17(5)(z)، مقروءة من المصدر. لحد ساعتها الصفحة بتستخدم الفئات الخمسة اللي فوق وبتقول إن الإرشادات مش مطبقة."
+   }
+  },
+  {
+   "regime": "sa",
+   "kind": "payroll",
+   "key": "sa.payroll.income_tax",
+   "en": "Tax on Saudi employment income",
+   "ar": "الضريبة على دخل العمل السعودي",
+   "value": "Saudi employment income is not taxed",
+   "unit": "text",
+   "source": "ZATCA",
+   "checked": "2026-12-06",
+   "status": "verified"
+  },
+  {
+   "regime": "sa",
+   "kind": "social",
+   "key": "sa.social.saned",
+   "en": "SANED unemployment insurance",
+   "ar": "التأمين ضد التعطل ساند",
+   "source": "GOSI SANED FAQ (gosi.gov.sa) · GOSI news of 13 Jan 2022 · Lexis Middle East (10 Jun 2026)",
+   "checked": "2026-12-06",
+   "status": "verified",
+   "value": 0.75,
+   "unit": "%",
+   "basis": {
+    "en": "each of employee and employer (1.5% in all), Saudi employees in the pension branch under age 59",
+    "ar": "على العامل وعلى صاحب العمل لكل واحد (1.5% إجمالي)، للسعوديين في فرع المعاشات تحت سن 59"
+   },
+   "effectiveFrom": "2022-01-01"
+  },
+  {
+   "regime": "sa",
+   "kind": "inventory",
+   "key": "sa.inventory.standard",
+   "en": "Inventory measurement",
+   "ar": "قياس المخزون",
+   "value": "The lower of cost and net realisable value; FIFO or weighted average; LIFO is prohibited; write-downs and reversals",
+   "unit": "text",
+   "source": "IAS 2 · IFRS as endorsed in the Kingdom",
+   "checked": "2026-12-06",
+   "status": "verified"
+  }
+ ],
+ "tables": [
+  {
+   "regime": "eg",
+   "kind": "payroll",
+   "key": "eg.payroll.brackets",
+   "en": "Income tax brackets, annual",
+   "ar": "شرائح ضريبة الدخل السنوية",
+   "source": "Law 7/2024, Art 8 (ETA copy of the Gazette, read 2026-12-06) · PwC Egypt summary (17 Aug 2026)",
+   "checked": "2026-12-06",
+   "status": "verified",
+   "note": {
+    "en": "Each row is the top of its band. Above EGP 600,000 the lower bands fall away step by step (see the bracket rule). The rule was read from the Gazette table, not the Tax Authority calculator.",
+    "ar": "كل سطر هو نهاية الشريحة. فوق 600,000 ج.م الشرائح الأقل بتسقط خطوة خطوة (شوف قاعدة الشرائح). القاعدة مقروءة من جدول الجريدة الرسمية، مش من حاسبة المصلحة."
+   },
+   "rows": [
+    {
+     "upTo": 40000,
+     "rate": 0
+    },
+    {
+     "upTo": 55000,
+     "rate": 10
+    },
+    {
+     "upTo": 70000,
+     "rate": 15
+    },
+    {
+     "upTo": 200000,
+     "rate": 20
+    },
+    {
+     "upTo": 400000,
+     "rate": 22.5
+    },
+    {
+     "upTo": 1200000,
+     "rate": 25
+    },
+    {
+     "upTo": null,
+     "rate": 27.5
+    }
+   ]
+  },
+  {
+   "regime": "eg",
+   "kind": "social",
+   "key": "eg.social.wage",
+   "en": "Insurable wage floor and ceiling",
+   "ar": "حدي أجر الاشتراك",
+   "source": "NOSI letter (as quoted by aliateck.com) · Mercans (10 Nov 2026) · Deloitte tax@hand (29 Dec 2025)",
+   "checked": "2026-12-06",
+   "status": "verified",
+   "note": {
+    "en": "A dated table, never a constant: the floor and ceiling rise 15% a year. The 2027 row is announced and not yet in force.",
+    "ar": "جدول بتاريخ، مش رقم ثابت: الحدين بيزيدوا 15% كل سنة. سطر 2027 معلن ولسه مش ساري."
+   },
+   "rows": [
+    {
+     "from": "2026-01-01",
+     "floor": 2700,
+     "ceiling": 16700,
+     "inForce": true
+    },
+    {
+     "from": "2027-01-01",
+     "floor": 3200,
+     "ceiling": 19300,
+     "inForce": false
+    }
+   ]
+  },
+  {
+   "regime": "sa",
+   "kind": "social",
+   "key": "sa.social.gosi",
+   "en": "GOSI pension contribution, employee and employer",
+   "ar": "اشتراك التأمينات التقاعدية، العامل وصاحب العمل",
+   "source": "GOSI new-system guide 1445H (awareness.gosi.gov.sa/pdf/Contributions.pdf, read 2026-12-06)",
+   "checked": "2026-12-06",
+   "status": "verified",
+   "note": {
+    "en": "New social insurance system only: Saudis with no contribution period before 3 July 2024. Staff under the older system stay at 9 / 9. The employer also pays occupational hazard insurance (2%) and SANED, which are separate rows.",
+    "ar": "النظام الجديد بس: السعوديين اللي معندهمش مدة اشتراك قبل 3 يوليو 2024. الموظفين على النظام القديم بيفضلوا على 9 / 9. صاحب العمل بيدفع كمان تأمين الأخطار المهنية (2%) وساند، وهما سطور منفصلة."
+   },
+   "rows": [
+    {
+     "from": "2024-07-03",
+     "employee": 9,
+     "employer": 9
+    },
+    {
+     "from": "2025-07-01",
+     "employee": 9.5,
+     "employer": 9.5
+    },
+    {
+     "from": "2026-07-01",
+     "employee": 10,
+     "employer": 10
+    },
+    {
+     "from": "2027-07-01",
+     "employee": 10.5,
+     "employer": 10.5
+    },
+    {
+     "from": "2028-07-01",
+     "employee": 11,
+     "employer": 11
+    }
+   ]
+  }
+ ]
+}
