@@ -1,0 +1,2 @@
+source: https://github.com/disposable-email-domains/disposable-email-domains (CC0 1.0)
+list date: 2026-12-01

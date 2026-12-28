@@ -3485,3 +3485,24 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); }
 .sku-kpis { max-width: 100%; }
 /* a rate is a figure, not a footnote: its own column, same size as the money beside it */
 .noon-sku td.pct, .noon-audit td.pct { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---- the zakat page: a section heading, a total row, and the one editable cell on the page ---- */
+.stmt .zk-sec td { padding-top: 16px; font-weight: 800; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
+.stmt .zk-total td { font-weight: 750; border-top: 1px solid var(--line); }
+.stmt .zk-base td { font-weight: 800; font-size: 14px; border-top: 2px solid var(--ink); background: var(--soft); }
+.stmt .zk-num { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.zk-in { width: 110px; padding: 5px 7px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink);
+  font: inherit; font-size: 12px; text-align: end; direction: ltr; }
+.zk-in:focus { outline: none; border-color: var(--acc); box-shadow: 0 0 0 3px var(--acc-soft, rgba(0,0,0,.06)); }
+
+/* Inside the written report every table carries its own Excel/PDF buttons pinned to the section's
+   corner, and in Arabic they land on the section's title - the heading is on the right, the buttons
+   are on the right. The report already exports itself as a whole (the toolbar above the paper), so
+   the per-table buttons are hidden there and the heading keeps its line to itself. */
+.rp-sec .tbl-exp-bar { display: none !important; }
+
+/* the two things a locked screen must offer: a way in with a code, and a look at the program */
+.tl-acts { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 4px; }
+#previewBar { position: fixed; inset-inline: 0; bottom: 0; z-index: 9999; display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: center; gap: 12px; padding: 10px 16px; background: #1f3b57; color: #fff; font-size: 13px; }
+#previewBar button { background: #fff; color: #1f3b57; border: 0; border-radius: 999px; padding: 7px 14px; font: inherit; font-weight: 700; cursor: pointer; }
