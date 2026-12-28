@@ -1,0 +1,1 @@
+!function(){var n=document.getElementById("btnReload");n&&(n.onclick=function(){location.reload()})}();
