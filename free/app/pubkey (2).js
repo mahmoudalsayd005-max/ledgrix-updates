@@ -1,0 +1,1 @@
+"use strict";module['exports']={'pem':'-----BEGIN\x20PUBLIC\x20KEY-----\x0aMCowBQYDK2VwAyEAkl+AFktUaYrz81HkNGBw1UrEzFYTxeNSCh9TW0siUhM=\x0a-----END\x20PUBLIC\x20KEY-----\x0a'};
